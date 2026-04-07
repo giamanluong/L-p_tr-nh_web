@@ -1,0 +1,44 @@
+@model OrderListViewModel
+@{
+    ViewData["Title"] = "Đơn hàng của tôi";
+}
+<div class="page-header">
+    <div>
+        <h1>Đơn hàng của tôi</h1>
+        <p class="muted">Theo dõi trạng thái xử lý và lịch sử mua hàng cá nhân.</p>
+    </div>
+</div>
+<div class="card">
+    @if (!Model.Result.DataItems.Any())
+    {
+        <div>Chưa có đơn hàng nào.</div>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Mã đơn</th>
+                    <th>Ngày đặt</th>
+                    <th>Địa chỉ giao</th>
+                    <th>Trạng thái</th>
+                    <th>Tổng tiền</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Result.DataItems)
+                {
+                    <tr>
+                        <td>#@item.OrderID</td>
+                        <td>@item.OrderTime.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@item.DeliveryAddress, @item.DeliveryProvince</td>
+                        <td><span class="status-badge">@item.Status.GetDescription()</span></td>
+                        <td>@((item.TotalPrice ?? 0).ToString("N0")) đ</td>
+                        <td><a asp-action="Details" asp-route-id="@item.OrderID" class="btn btn-secondary">Xem</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

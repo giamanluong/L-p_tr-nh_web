@@ -1,0 +1,42 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Đặt mua hàng";
+}
+<div class="page-header">
+    <div>
+        <h1>Đặt mua hàng</h1>
+        <p class="muted">Xác nhận thông tin nhận hàng và hoàn tất đặt đơn.</p>
+    </div>
+</div>
+<div class="checkout-layout">
+    <div class="card">
+        <form method="post" class="form-grid">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-error"></div>
+            <div>
+                <label asp-for="DeliveryProvince"></label>
+                <select asp-for="DeliveryProvince" asp-items="ViewBag.Provinces" class="input"></select>
+                <span asp-validation-for="DeliveryProvince" class="text-error"></span>
+            </div>
+            <div>
+                <label asp-for="DeliveryAddress"></label>
+                <input asp-for="DeliveryAddress" class="input" />
+                <span asp-validation-for="DeliveryAddress" class="text-error"></span>
+            </div>
+            <button class="btn btn-primary" type="submit">Xác nhận đặt hàng</button>
+        </form>
+    </div>
+    <div class="card">
+        <h2>Đơn hàng của bạn</h2>
+        <div class="order-mini-list">
+            @foreach (var item in Model.Items)
+            {
+                <div class="order-mini-item">
+                    <div>@item.ProductName</div>
+                    <div>@item.Quantity x @item.SalePrice.ToString("N0") đ</div>
+                </div>
+            }
+        </div>
+        <div class="checkout-total">Tổng tiền: <strong>@Model.Total.ToString("N0") đ</strong></div>
+    </div>
+</div>

@@ -1,0 +1,77 @@
+@model CartViewModel
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+<div class="page-header">
+    <div>
+        <h1>Giỏ hàng</h1>
+        <p class="muted">Quản lý số lượng trước khi đặt mua.</p>
+    </div>
+    <div class="actions-row">
+        <a asp-controller="Product" asp-action="Index" class="btn btn-secondary">Tiếp tục mua</a>
+        @if (Model.Items.Any())
+        {
+            <a asp-controller="Order" asp-action="Checkout" class="btn btn-primary">Đặt mua hàng</a>
+        }
+    </div>
+</div>
+
+@if (!Model.Items.Any())
+{
+    <div class="card">Giỏ hàng của bạn đang trống.</div>
+}
+else
+{
+    <div class="card">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Sản phẩm</th>
+                    <th>Đơn vị</th>
+                    <th>Đơn giá</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td>@item.ProductName</td>
+                        <td>@item.Unit</td>
+                        <td>@item.SalePrice.ToString("N0") đ</td>
+                        <td>
+                            <form method="post" asp-action="Update" class="qty-form">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="productID" value="@item.ProductID" />
+                                <input type="number" name="quantity" class="input qty-input" value="@item.Quantity" min="0" />
+                                <button class="btn btn-secondary" type="submit">Cập nhật</button>
+                            </form>
+                        </td>
+                        <td>@((item.Quantity * item.SalePrice).ToString("N0")) đ</td>
+                        <td>
+                            <form method="post" asp-action="Remove">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="productID" value="@item.ProductID" />
+                                <button class="btn btn-danger" type="submit">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th colspan="4" class="text-right">Tổng cộng</th>
+                    <th>@Model.Total.ToString("N0") đ</th>
+                    <th>
+                        <form method="post" asp-action="Clear">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn-danger" type="submit">Xóa giỏ hàng</button>
+                        </form>
+                    </th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+}

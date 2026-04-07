@@ -1,0 +1,95 @@
+@model PagedResult<Product>
+@{
+    ViewData["Title"] = "Sản phẩm";
+    var search = ViewBag.SearchInput as ProductSearchInput ?? new ProductSearchInput();
+}
+<section class="hero">
+    <div>
+
+        <h1>Mua sắm tiện ích</h1>
+       
+    </div>
+</section>
+
+<div class="card search-card">
+    <form method="get" asp-action="Index" class="filter-grid">
+        <input type="hidden" name="Page" value="1" />
+        <input type="hidden" name="PageSize" value="@search.PageSize" />
+        <div>
+            <label>Tên mặt hàng</label>
+            <input class="input" name="SearchValue" value="@search.SearchValue" placeholder="Nhập tên sản phẩm..." />
+        </div>
+        <div>
+            <label>Loại hàng</label>
+            <select class="input" name="CategoryID" asp-items="ViewBag.Categories"></select>
+        </div>
+        <div>
+            <label>Nhà cung cấp</label>
+            <select class="input" name="SupplierID" asp-items="ViewBag.Suppliers"></select>
+        </div>
+        <div>
+            <label>Giá từ</label>
+            <input class="input" name="MinPrice" value="@(search.MinPrice == 0 ? "" : search.MinPrice)" type="text" inputmode="numeric" />
+        </div>
+        <div>
+            <label>Đến giá</label>
+            <input class="input" name="MaxPrice" value="@(search.MaxPrice == 0 ? "" : search.MaxPrice)" type="text" inputmode="numeric" />
+        </div>
+        <div class="actions-row align-end">
+            <button class="btn btn-primary" type="submit">Tìm kiếm</button>
+            <a asp-action="Index" class="btn btn-secondary">Làm mới</a>
+        </div>
+    </form>
+</div>
+
+<div class="product-grid">
+    @foreach (var item in Model.DataItems)
+    {
+        <div class="product-card">
+            <div class="product-thumb">
+                <img src="~/images/product-default.jpg" alt="@item.ProductName" style="width:100%; height:100%; object-fit:cover;" />
+            </div>
+            <div class="product-body">
+                <div class="product-title">@item.ProductName</div>
+                <div class="product-meta">Đơn vị: @item.Unit</div>
+                <div class="product-price">@item.Price.ToString("N0") đ</div>
+                <div class="actions-row">
+                    <a asp-action="Details" asp-route-id="@item.ProductID" class="btn btn-secondary">Xem chi tiết</a>
+                    <form method="post" asp-controller="Cart" asp-action="Add">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="productID" value="@item.ProductID" />
+                        <input type="hidden" name="quantity" value="1" />
+                        <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString" />
+                        <button class="btn btn-primary" type="submit">Thêm giỏ hàng</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (Model.RowCount == 0)
+{
+    <div class="card">Không tìm thấy sản phẩm phù hợp.</div>
+}
+
+@{
+    int pageCount = Model.PageSize > 0 ? (int)Math.Ceiling((double)Model.RowCount / Model.PageSize) : 1;
+}
+@if (pageCount > 1)
+{
+    <div class="pager">
+        @for (int i = 1; i <= pageCount; i++)
+        {
+            <a class="@(i == Model.Page ? "page-link active" : "page-link")"
+               asp-action="Index"
+               asp-route-Page="@i"
+               asp-route-PageSize="@search.PageSize"
+               asp-route-SearchValue="@search.SearchValue"
+               asp-route-CategoryID="@search.CategoryID"
+               asp-route-SupplierID="@search.SupplierID"
+               asp-route-MinPrice="@search.MinPrice"
+               asp-route-MaxPrice="@search.MaxPrice">@i</a>
+        }
+    </div>
+}

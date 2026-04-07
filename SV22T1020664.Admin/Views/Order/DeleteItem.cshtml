@@ -1,0 +1,77 @@
+﻿@{
+    ViewBag.Title = "Xóa hàng khỏi giỏ";
+    Layout = "_Layout";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+
+        <h3 class="fw-bold text-danger mb-3">
+            <i class="bi bi-trash"></i>
+            Xóa hàng khỏi giỏ
+        </h3>
+
+        <div class="card card-outline card-danger">
+
+            <!-- HEADER -->
+            <div class="card-header">
+                <h5 class="fw-bold text-danger mb-0">
+                    <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                    Xác nhận xóa hàng
+                </h5>
+            </div>
+
+            <div class="card-body">
+
+                <!-- WARNING -->
+                <div class="alert alert-warning">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Bạn có chắc chắn muốn xóa mặt hàng dưới đây khỏi giỏ hàng không?
+                </div>
+
+                <!-- PRODUCT INFO -->
+                <table class="table table-bordered">
+                    <tbody>
+                        <tr>
+                            <th style="width:30%">Tên hàng</th>
+                            <td>Bút bi Thiên Long</td>
+                        </tr>
+                        <tr>
+                            <th>Đơn vị</th>
+                            <td>Cây</td>
+                        </tr>
+                        <tr>
+                            <th>Giá</th>
+                            <td>5,000</td>
+                        </tr>
+                        <tr>
+                            <th>Số lượng</th>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <th>Thành tiền</th>
+                            <td class="fw-bold text-danger">10,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- BUTTON -->
+                <form method="post">
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="~/Order/Create" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i>
+                            Quay lại
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash"></i>
+                            Xóa khỏi giỏ
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+

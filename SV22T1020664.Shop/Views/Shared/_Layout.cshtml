@@ -1,0 +1,52 @@
+@using SV22T1020664.Shop.AppCodes
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TNP Shop</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="container nav-shell">
+            <a class="brand" asp-controller="Product" asp-action="Index">TNP Shop</a>
+            <nav class="main-nav">
+                <a asp-controller="Product" asp-action="Index">Sản phẩm</a>
+                <a asp-controller="Cart" asp-action="Index">Giỏ hàng (@ShopContext.GetCart().Count)</a>
+                @if (ShopContext.IsAuthenticated)
+                {
+                    <a asp-controller="Order" asp-action="Index">Đơn hàng</a>
+                    <a asp-controller="Account" asp-action="Profile">@ShopContext.CurrentCustomer!.CustomerName</a>
+                    <a asp-controller="Account" asp-action="Logout">Đăng xuất</a>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login">Đăng nhập</a>
+                    <a asp-controller="Account" asp-action="Register">Đăng ký</a>
+                }
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page-body">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">@TempData["Success"]</div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-error">@TempData["Error"]</div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <div class="container">Website TNP Shop</div>
+    </footer>
+
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

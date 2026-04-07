@@ -1,0 +1,56 @@
+@model OrderDetailsViewModel
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng";
+}
+<div class="page-header">
+    <div>
+        <h1>Chi tiết đơn hàng #@Model.Order.OrderID</h1>
+        <p class="muted">Theo dõi tình trạng xử lý đơn và danh sách mặt hàng đã mua.</p>
+    </div>
+    <a asp-action="Index" class="btn btn-secondary">Quay lại danh sách</a>
+</div>
+<div class="details-layout order-details-layout">
+    <div class="card">
+        <h2>Thông tin đơn hàng</h2>
+        <div class="meta-list">
+            <div><strong>Ngày đặt:</strong> @Model.Order.OrderTime.ToString("dd/MM/yyyy HH:mm")</div>
+            <div><strong>Trạng thái:</strong> @Model.Order.Status.GetDescription()</div>
+            <div><strong>Giao đến:</strong> @Model.Order.DeliveryAddress, @Model.Order.DeliveryProvince</div>
+            <div><strong>Tổng tiền:</strong> @((Model.Order.TotalPrice ?? 0).ToString("N0")) đ</div>
+        </div>
+        @if (Model.Order.Status == OrderStatusEnum.New || Model.Order.Status == OrderStatusEnum.Accepted)
+        {
+            <form method="post" asp-action="Cancel" class="mt-16">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.Order.OrderID" />
+                <button class="btn btn-danger" type="submit">Hủy đơn hàng</button>
+            </form>
+        }
+    </div>
+    <div class="card">
+        <h2>Danh sách sản phẩm</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Sản phẩm</th>
+                    <th>Đơn vị</th>
+                    <th>Giá</th>
+                    <th>SL</th>
+                    <th>Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Details)
+                {
+                    <tr>
+                        <td>@item.ProductName</td>
+                        <td>@item.Unit</td>
+                        <td>@item.SalePrice.ToString("N0") đ</td>
+                        <td>@item.Quantity</td>
+                        <td>@((item.Quantity * item.SalePrice).ToString("N0")) đ</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

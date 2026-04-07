@@ -1,0 +1,51 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "Thông tin cá nhân";
+}
+<div class="page-header">
+    <div>
+        <h1>Thông tin cá nhân</h1>
+        <p class="muted">Cập nhật hồ sơ của bạn tại đây.</p>
+    </div>
+    <a asp-action="ChangePassword" class="btn btn-secondary">Đổi mật khẩu</a>
+</div>
+<div class="card">
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success">@ViewBag.Success</div>
+    }
+    <form method="post" class="form-grid two-cols">
+        @Html.AntiForgeryToken()
+        <input asp-for="CustomerID" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="text-error col-span-2"></div>
+        <div>
+            <label >Họ và tên</label>
+            <input asp-for="CustomerName" class="input" />
+            <span asp-validation-for="CustomerName" class="text-error"></span>
+        </div>
+        
+        <div>
+            <label >Tỉnh/thành</label>
+            <select asp-for="Province" asp-items="ViewBag.Provinces" class="input"></select>
+            <span asp-validation-for="Province" class="text-error"></span>
+        </div>
+        <div>
+            <label >Số điện thoại</label>
+            <input asp-for="Phone" class="input" />
+            <span asp-validation-for="Phone" class="text-error"></span>
+        </div>
+        <div class="col-span-2">
+            <label >Địa chỉ</label>
+            <input asp-for="Address" class="input" />
+            <span asp-validation-for="Address" class="text-error"></span>
+        </div>
+        <div class="col-span-2">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" class="input" />
+            <span asp-validation-for="Email" class="text-error"></span>
+        </div>
+        <div class="col-span-2">
+            <button class="btn btn-primary" type="submit">Lưu thay đổi</button>
+        </div>
+    </form>
+</div>

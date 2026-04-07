@@ -1,0 +1,55 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Đăng ký";
+}
+<div class="auth-wrap">
+    <div class="auth-card auth-wide">
+        <div>
+            <div class="eyebrow">Tạo tài khoản mới</div>
+            <h1 style="text-align:center;">Đăng ký khách hàng</h1>
+        </div>
+        <form method="post" class="form-grid two-cols">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-error col-span-2"></div>
+            <div>
+                <label >Tên khách hàng</label>
+                <input asp-for="CustomerName" class="input" />
+                <span asp-validation-for="CustomerName" class="text-error"></span>
+            </div>
+            <div>
+                <label >Tỉnh/thành</label>
+                <select asp-for="Province" asp-items="ViewBag.Provinces" class="input"></select>
+                <span asp-validation-for="Province" class="text-error"></span>
+            </div>
+            <div>
+                <label>Số điện thoại</label>
+                <input asp-for="Phone" class="input" />
+                <span asp-validation-for="Phone" class="text-error"></span>
+            </div>
+            <div class="col-span-2">
+                <label >Địa chỉ</label>
+                <input asp-for="Address" class="input" />
+                <span asp-validation-for="Address" class="text-error"></span>
+            </div>
+            <div>
+                <label asp-for="Email"></label>
+                <input asp-for="Email" class="input" placeholder="ten.nguoidung@gmail.com" />
+                <span asp-validation-for="Email" class="text-error"></span>
+            </div>
+            <div>
+                <label >Mật khẩu</label>
+                <input asp-for="Password" type="password" class="input" />
+                <span asp-validation-for="Password" class="text-error"></span>
+            </div>
+            <div>
+                <label >Xác nhận mật khẩu</label>
+                <input asp-for="ConfirmPassword" type="password" class="input" />
+                <span asp-validation-for="ConfirmPassword" class="text-error"></span>
+            </div>
+            <div class="col-span-2 actions-row">
+                <button class="btn btn-primary" type="submit">Đăng ký</button>
+                <a asp-action="Login" class="btn btn-secondary">Quay lại đăng nhập</a>
+            </div>
+        </form>
+    </div>
+</div>
